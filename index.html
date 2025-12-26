@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POWER FUEL - Спортивное питание</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F72585;
+            --accent: #00D26A;
+            --dark: #0a0a0a;
+            --darker: #050505;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .cart-btn {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 2rem 50px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.5), var(--dark));
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(247,37,133,0.2));
+        }
+
+        /* Animated shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 53, 0.3);
+            top: 10%;
+            right: 10%;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(247, 37, 133, 0.3);
+            bottom: 10%;
+            left: 10%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(20px, 30px) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #7209B7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 100px 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculator {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .calculator::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 250px;
+            height: 250px;
+            background: rgba(0, 210, 106, 0.2);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .calc-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .calc-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .calc-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .calc-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .gender-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .gender-btn {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gender-btn:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .gender-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .input-unit {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .select-wrapper select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .select-wrapper select option {
+            background: var(--dark);
+            color: white;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .calc-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .calc-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .results-placeholder {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .results-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(247, 37, 133, 0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .results-placeholder p {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .results-grid.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .result-card.calories {
+            background: linear-gradient(135deg, #FF6B35, #FF3D00);
+            grid-column: span 2;
+        }
+
+        .result-card.protein {
+            background: linear-gradient(135deg, #00D26A, #00A854);
+        }
+
+        .result-card.fat {
+            background: linear-gradient(135deg, #FFB800, #FF8C00);
+        }
+
+        .result-card.carbs {
+            background: linear-gradient(135deg, #7C3AED, #5B21B6);
+            grid-column: span 2;
+        }
+
+        .result-card i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .result-card .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .result-card .unit {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 100px 2rem;
+            position: relative;
+        }
+
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .products-section::after {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: rgba(247, 37, 133, 0.1);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .product-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .product-badge.protein { background: linear-gradient(135deg, #FF6B35, #FF3D00); }
+        .product-badge.gainer { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+        .product-badge.creatine { background: linear-gradient(135deg, #0EA5E9, #0284C7); }
+        .product-badge.bcaa { background: linear-gradient(135deg, #FFB800, #FF8C00); }
+        .product-badge.preworkout { background: linear-gradient(135deg, #F72585, #B5179E); }
+        .product-badge.vitamins { background: linear-gradient(135deg, #00D26A, #00A854); }
+
+        .product-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, var(--dark), transparent);
+        }
+
+        .quick-add {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+        }
+
+        .product-card:hover .quick-add {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .quick-add:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .product-card:hover .product-title {
+            color: var(--primary);
+        }
+
+        .product-desc {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .product-stats span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .product-stats .protein-amount {
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .product-price .currency {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .add-to-cart {
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255, 107, 53, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-desc {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .cart-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: linear-gradient(to bottom, #151515, var(--dark));
+            z-index: 2001;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.show {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-header-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .cart-header-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .cart-header-count {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .cart-close {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cart-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cart-empty-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .cart-empty p {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .qty-value {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            margin-left: auto;
+            width: 32px;
+            height: 32px;
+            background: rgba(239, 68, 68, 0.2);
+            border: none;
+            border-radius: 8px;
+            color: #EF4444;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(239, 68, 68, 0.4);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-total-label {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .cart-total-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(to top, #050505, var(--dark));
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo-text {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-copy {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Floating Cart Button */
+        .floating-cart {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.5);
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .floating-cart.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-cart:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-cart .count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            color: var(--dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--accent), #00A854);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 40px rgba(0, 210, 106, 0.4);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .header-content {
+                padding: 0.5rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .stats {
+                gap: 1.5rem;
+            }
+
+            .calculator {
+                padding: 1.5rem;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-cart {
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <a href__="#" class="logo">
+                <div class="logo-icon">💪</div>
+                <span class="logo-text">POWER FUEL</span>
+            </a>
+            <nav class="nav">
+                <a href__="#hero">Главная</a>
+                <a href__="#calculator">Калькулятор</a>
+                <a href__="#products">Каталог</a>
+            </nav>
+            <button class="cart-btn" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="headerCartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-gradient"></div>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        
+        <div class="hero-content">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Бесплатная доставка от 3000₽
+            </div>
+            <h1>
+                ПИТАНИЕ<br>
+                <span class="gradient">ЧЕМПИОНОВ</span>
+            </h1>
+            <p>Премиальное спортивное питание для тех, кто стремится к совершенству</p>
+            <div class="hero-buttons">
+                <a href__="#calculator" class="btn btn-primary">
+                    Рассчитать КБЖУ
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href__="#products" class="btn btn-outline">
+                    Каталог продуктов
+                </a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">500+</div>
+                    <div class="stat-label">Продуктов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10K+</div>
+                    <div class="stat-label">Клиентов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Качество</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-sparkles"></i>
+                Персональный расчёт
+            </div>
+            <h2 class="section-title">Рассчитай свою норму</h2>
+            <p class="section-desc">Узнай сколько калорий, белков, жиров и углеводов тебе нужно для достижения цели</p>
+        </div>
+
+        <div class="calculator">
+            <div class="calc-header">
+                <div class="calc-icon"><i class="fas fa-calculator"></i></div>
+                <div>
+                    <div class="calc-title">Калькулятор КБЖУ</div>
+                    <div class="calc-subtitle">Формула Миффлина-Сан Жеора</div>
+                </div>
+            </div>
+
+            <div class="calc-grid">
+                <div class="calc-form">
+                    <div class="form-group">
+                        <label class="form-label">Пол</label>
+                        <div class="gender-buttons">
+                            <button class="gender-btn active" onclick="selectGender('male', this)">
+                                ♂ Мужской
+                            </button>
+                            <button class="gender-btn" onclick="selectGender('female', this)">
+                                ♀ Женский
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Параметры</label>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <input type="number" id="age" placeholder="25">
+                                <span class="input-unit">лет</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="weight" placeholder="70">
+                                <span class="input-unit">кг</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="height" placeholder="175">
+                                <span class="input-unit">см</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Уровень активности</label>
+                        <div class="select-wrapper">
+                            <select id="activity">
+                                <option value="1.2">Минимальная (сидячий образ жизни)</option>
+                                <option value="1.375">Низкая (1-3 тренировки в неделю)</option>
+                                <option value="1.55" selected>Средняя (3-5 тренировок в неделю)</option>
+                                <option value="1.725">Высокая (6-7 тренировок в неделю)</option>
+                                <option value="1.9">Очень высокая (атлет)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="calc-btn" onclick="calculateKBJU()">
+                        <i class="fas fa-bolt"></i>
+                        Рассчитать
+                    </button>
+                </div>
+
+                <div class="results">
+                    <div class="results-placeholder" id="resultsPlaceholder">
+                        <div class="results-icon"><i class="fas fa-chart-pie"></i></div>
+                        <p>Заполни форму и узнай свою норму КБЖУ</p>
+                    </div>
+                    <div class="results-grid" id="resultsGrid">
+                        <div class="result-card calories">
+                            <i class="fas fa-fire-alt"></i>
+                            <div class="label">Калории</div>
+                            <div class="value"><span id="resCalories">0</span> <span class="unit">ккал</span></div>
+                        </div>
+                        <div class="result-card protein">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <div class="label">Белки</div>
+                            <div class="value"><span id="resProtein">0</span> <span class="unit">г</span></div>
+                        </div>
+                        <div class="result-card fat">
+                            <i class="fas fa-tint"></i>
+                            <div class="label">Жиры</div>
+                            <div class="value"><span id="resFat">0</span> <span class="unit">г</span></div>
+                        </div>
+                        <div class="result-card carbs">
+                            <i class="fas fa-bread-slice"></i>
+                            <div class="label">Углеводы</div>
+                            <div class="value"><span id="resCarbs">0</span> <span class="unit">г</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <div class="section-badge" style="background: rgba(0, 210, 106, 0.2); border-color: rgba(0, 210, 106, 0.3); color: #00D26A;">
+                <i class="fas fa-chart-line"></i>
+                Топ продаж
+            </div>
+            <h2 class="section-title">Каталог продуктов</h2>
+            <p class="section-desc">Только проверенные бренды и сертифицированное качество</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">Все</button>
+            <button class="filter-btn" onclick="filterProducts('protein', this)">Протеин</button>
+            <button class="filter-btn" onclick="filterProducts('gainer', this)">Гейнеры</button>
+            <button class="filter-btn" onclick="filterProducts('creatine', this)">Креатин</button>
+            <button class="filter-btn" onclick="filterProducts('bcaa', this)">BCAA</button>
+            <button class="filter-btn" onclick="filterProducts('preworkout', this)">Предтреники</button>
+            <button class="filter-btn" onclick="filterProducts('vitamins', this)">Витамины</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be inserted here -->
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="footer-logo-icon">💪</div>
+                <span class="footer-logo-text">POWER FUEL</span>
+            </div>
+            <p class="footer-copy">© 2025 Power Fuel. Все права защищены.</p>
+            <div class="footer-links">
+                <a href__="#">Instagram</a>
+                <a href__="#">Telegram</a>
+                <a href__="#">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <div class="cart-header-left">
+                <div class="cart-header-icon"><i class="fas fa-shopping-bag"></i></div>
+                <div>
+                    <div class="cart-header-title">Корзина</div>
+                    <div class="cart-header-count"><span id="cartItemsCount">0</span> товаров</div>
+                </div>
+            </div>
+            <button class="cart-close" onclick="closeCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span class="cart-total-label">Итого:</span>
+                <span class="cart-total-value"><span id="cartTotal">0</span> ₽</span>
+            </div>
+            <button class="checkout-btn">
+                Оформить заказ
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <button class="floating-cart" id="floatingCart" onclick="openCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="count" id="floatingCartCount">0</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Товар добавлен в корзину!</span>
+    </div>
+
+    <script>
+        // Products Data
+const products = [
+    {
+        id: 1,
+        name: "Whey Protein Gold Standard",
+        description: "Премиальный сывороточный протеин с высоким содержанием белка. Быстро усваивается, идеален для посттренировочного восстановления.",
+        price: 4990,
+        category: "protein",
+        image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=800&q=80",
+        weight: "2.27 кг",
+        proteinPerServing: 24
+    },
+    {
+        id: 2,
+        name: "Isolate Whey Zero",
+        description: "Изолят сывороточного протеина без сахара и лактозы. Максимальная чистота белка для сухой массы.",
+        price: 5990,
+        category: "protein",
+        image: "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&q=80",
+        weight: "2 кг",
+        proteinPerServing: 27
+    },
+    {
+        id: 3,
+        name: "Casein Night Recovery",
+        description: "Казеиновый протеин медленного усвоения для ночного восстановления мышц. Работает до 8 часов.",
+        price: 4290,
+        category: "protein",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
+        weight: "1.8 кг",
+        proteinPerServing: 25
+    },
+    {
+        id: 4,
+        name: "Mass Gainer Extreme",
+        description: "Высококалорийный гейнер для набора мышечной массы. Содержит сложные углеводы и качественный белок.",
+        price: 3490,
+        category: "gainer",
+        image: "https://images.unsplash.com/photo-1579722820308-d74e571900a9?w=800&q=80",
+        weight: "3 кг",
+        proteinPerServing: 50
+    },
+    {
+        id: 5,
+        name: "Serious Mass Pro",
+        description: "Мощный гейнер для хардгейнеров. 1250 калорий и 50г белка в порции.",
+        price: 4790,
+        category: "gainer",
+        image: "https://images.unsplash.com/photo-1627483262769-04d0a1401487?w=800&q=80",
+        weight: "5.4 кг",
+        proteinPerServing: 50
+    },
+    {
+        id: 6,
+        name: "Creatine Monohydrate Pure",
+        description: "Чистый моногидрат креатина для увеличения силы и выносливости. Микронизированная формула для лучшего усвоения.",
+        price: 1290,
+        category: "creatine",
+        image: "https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=800&q=80",
+        weight: "500 г",
+        proteinPerServing: 0
+    },
+    {
+        id: 7,
+        name: "BCAA 2:1:1 Premium",
+        description: "Аминокислоты с разветвлённой цепью для защиты мышц от катаболизма и ускорения восстановления.",
+        price: 1990,
+        category: "bcaa",
+        image: "https://images.unsplash.com/photo-1558017487-06bf9f82613a?w=800&q=80",
+        weight: "400 г",
+        proteinPerServing: 7
+    },
+    {
+        id: 8,
+        name: "BCAA Energy",
+        description: "BCAA с добавлением кофеина для энергии и фокуса во время тренировки.",
+        price: 2290,
+        category: "bcaa",
+        image: "https://images.unsplash.com/photo-1584116831289-e53912463c35?w=800&q=80",
+        weight: "300 г",
+        proteinPerServing: 7
+    },
+    {
+        id: 9,
+        name: "Pre-Workout Fury",
+        description: "Мощный предтренировочный комплекс с кофеином, бета-аланином и L-цитруллином для взрывной энергии.",
+        price: 2490,
+        category: "preworkout",
+        image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=80",
+        weight: "300 г",
+        proteinPerServing: 0
+    },
+    {
+        id: 10,
+        name: "C4 Ultimate",
+        description: "Премиальный предтреник с максимальной дозировкой активных веществ для профессиональных атлетов.",
+        price: 3290,
+        category: "preworkout",
+        image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80",
+        weight: "400 г",
+        proteinPerServing: 0
+    },
+    {
+        id: 11,
+        name: "Мультивитамины Спорт",
+        description: "Комплекс витаминов и минералов, специально разработанный для спортсменов. Поддержка иммунитета и энергии.",
+        price: 890,
+        category: "vitamins",
+        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",
+        weight: "90 капсул",
+        proteinPerServing: 0
+    },
+    {
+        id: 12,
+        name: "Омега-3 Fish Oil",
+        description: "Высококонцентрированный рыбий жир с омега-3 жирными кислотами. Поддержка сердца и суставов.",
+        price: 1190,
+        category: "vitamins",
+        image: "https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=800&q=80",
+        weight: "120 капсул",
+        proteinPerServing: 0
+    }
+];
+
+
+    // Cart State
+    let cart = JSON.parse(localStorage.getItem('powerFuelCart')) || [];
+    let selectedGender = 'male';
+
+    // Category Labels
+    const categoryLabels = {
+        protein: 'Протеин',
+        gainer: 'Гейнер',
+        creatine: 'Креатин',
+        bcaa: 'BCAA',
+        preworkout: 'Предтреник',
+        vitamins: 'Витамины'
+    };
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        renderProducts('all');
+        updateCartUI();
+        initScrollEffects();
+        fixHrefAttributes();
+    });
+
+    // Fix href attributes in HTML
+    function fixHrefAttributes() {
+        // Fix all href__ attributes to href
+        document.querySelectorAll('[href__]').forEach(element => {
+            const hrefValue = element.getAttribute('href__');
+            element.removeAttribute('href__');
+            element.setAttribute('href', hrefValue);
+        });
+    }
+
+    // Scroll Effects
+    function initScrollEffects() {
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // Gender Selection
+    function selectGender(gender, btn) {
+        selectedGender = gender;
+        document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // Calculate KBJU
+    function calculateKBJU() {
+        const age = parseFloat(document.getElementById('age').value);
+        const weight = parseFloat(document.getElementById('weight').value);
+        const height = parseFloat(document.getElementById('height').value);
+        const activity = parseFloat(document.getElementById('activity').value);
+
+        if (!age || !weight || !height) {
+            showToast('Заполните все поля!', 'error');
+            return;
+        }
+
+        // Mifflin-St Jeor Formula
+        let bmr;
+        if (selectedGender === 'male') {
+            bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+        } else {
+            bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+        }
+
+        const calories = Math.round(bmr * activity);
+        const protein = Math.round(weight * 2);
+        const fat = Math.round((calories * 0.25) / 9);
+        const carbs = Math.round((calories - protein * 4 - fat * 9) / 4);
+
+        // Update UI
+        document.getElementById('resCalories').textContent = calories.toLocaleString();
+        document.getElementById('resProtein').textContent = protein;
+        document.getElementById('resFat').textContent = fat;
+        document.getElementById('resCarbs').textContent = carbs;
+
+        // Show results
+        document.getElementById('resultsPlaceholder').style.display = 'none';
+        document.getElementById('resultsGrid').classList.add('show');
+    }
+
+    // Filter Products
+    function filterProducts(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(category);
+    }
+
+    // Render Products
+    function renderProducts(category) {
+    const grid = document.getElementById('productsGrid');
+    const filtered = category === 'all' 
+        ? products 
+        : products.filter(p => p.category === category);
+
+    grid.innerHTML = filtered.map(product => `
+        <div class="product-card" data-category="${product.category}">
+            <span class="product-badge ${product.category}">${categoryLabels[product.category]}</span>
+            <div class="product-image">
+                <img src="${product.image}" 
+                     alt="${product.name}" 
+                     loading="lazy"
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/800x600/FF6B35/FFFFFF?text=Power+Fuel+${categoryLabels[product.category]}';"
+                     onload="this.style.opacity='1';">
+                <button class="quick-add" onclick="addToCart(${product.id})" aria-label="Быстрое добавление в корзину">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <!-- остальной код без изменений -->
+        </div>
+    `).join('');
+}
+
+    // Add to Cart
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        
+        if (!product) {
+            console.error('Продукт не найден:', productId);
+            return;
+        }
+        
+        const existingItemIndex = cart.findIndex(item => item.id === productId);
+        
+        if (existingItemIndex >= 0) {
+            cart[existingItemIndex].quantity += 1;
+        } else {
+            cart.push({ 
+                ...product, 
+                quantity: 1 
+            });
+        }
+        
+        saveCart();
+        updateCartUI();
+        showToast('Товар добавлен в корзину!');
+    }
+
+    // Update Quantity
+    function updateQuantity(productId, delta) {
+        const itemIndex = cart.findIndex(item => item.id === productId);
+        
+        if (itemIndex >= 0) {
+            cart[itemIndex].quantity += delta;
+            
+            if (cart[itemIndex].quantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+        }
+        
+        saveCart();
+        updateCartUI();
+    }
+
+    // Remove from Cart
+    function removeFromCart(productId) {
+        const initialLength = cart.length;
+        cart = cart.filter(item => item.id !== productId);
+        
+        if (cart.length !== initialLength) {
+            saveCart();
+            updateCartUI();
+            showToast('Товар удалён из корзины');
+        }
+    }
+
+    // Save Cart to LocalStorage
+    function saveCart() {
+        try {
+            localStorage.setItem('powerFuelCart', JSON.stringify(cart));
+        } catch (e) {
+            console.error('Ошибка сохранения корзины:', e);
+        }
+    }
+
+    // Update Cart UI
+    function updateCartUI() {
+        // Calculate totals
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        // Update header cart count
+        const headerCartCount = document.getElementById('headerCartCount');
+        if (headerCartCount) {
+            headerCartCount.textContent = totalItems;
+        }
+        
+        // Update drawer cart count
+        const cartItemsCount = document.getElementById('cartItemsCount');
+        if (cartItemsCount) {
+            cartItemsCount.textContent = totalItems;
+        }
+        
+        // Update floating cart
+        const floatingCart = document.getElementById('floatingCart');
+        const floatingCartCount = document.getElementById('floatingCartCount');
+        
+        if (floatingCart && floatingCartCount) {
+            if (totalItems > 0) {
+                floatingCart.classList.add('show');
+                floatingCartCount.textContent = totalItems;
+            } else {
+                floatingCart.classList.remove('show');
+            }
+        }
+        
+        // Update total price
+        const cartTotal = document.getElementById('cartTotal');
+        if (cartTotal) {
+            cartTotal.textContent = totalPrice.toLocaleString();
+        }
+        
+        // Render cart items
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartFooter = document.getElementById('cartFooter');
+        
+        if (cartItemsContainer && cartFooter) {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="cart-empty-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <p>Корзина пуста</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Добавьте товары для оформления заказа</p>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item" data-id="${item.id}">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${(item.price * item.quantity).toLocaleString()} ₽</div>
+                            <div class="cart-item-controls">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)" aria-label="Уменьшить количество">−</button>
+                                <span class="qty-value">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)" aria-label="Увеличить количество">+</button>
+                                <button class="remove-btn" onclick="removeFromCart(${item.id})" aria-label="Удалить товар">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                cartFooter.style.display = 'block';
+            }
+        }
+    }
+
+    // Open Cart Drawer
+    function openCart() {
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartDrawer = document.getElementById('cartDrawer');
+        
+        if (cartOverlay && cartDrawer) {
+            cartOverlay.classList.add('show');
+            cartDrawer.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    // Close Cart Drawer
+    function closeCart() {
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartDrawer = document.getElementById('cartDrawer');
+        
+        if (cartOverlay && cartDrawer) {
+            cartOverlay.classList.remove('show');
+            cartDrawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Show Toast Notification
+    function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        if (!toast || !toastMessage) return;
+        
+        toastMessage.textContent = message;
+        
+        // Set color based on type
+        if (type === 'error') {
+            toast.style.background = 'linear-gradient(135deg, #EF4444, #DC2626)';
+        } else if (type === 'warning') {
+            toast.style.background = 'linear-gradient(135deg, #F59E0B, #D97706)';
+        } else {
+            toast.style.background = 'linear-gradient(135deg, #00D26A, #00A854)';
+        }
+        
+        toast.classList.add('show');
+        
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Smooth Scroll for navigation links
+    document.addEventListener('click', function(e) {
+        // Check if clicked element is an anchor with href starting with #
+        if (e.target.matches('a[href^="#"]') || e.target.closest('a[href^="#"]')) {
+            e.preventDefault();
+            const anchor = e.target.matches('a[href^="#"]') ? e.target : e.target.closest('a[href^="#"]');
+            const targetId = anchor.getAttribute('href');
+            
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                // Close cart if open
+                closeCart();
+                
+                // Smooth scroll to target
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+
+    // Close cart when clicking outside
+    document.addEventListener('click', function(e) {
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartDrawer = document.getElementById('cartDrawer');
+        
+        if (cartOverlay && cartDrawer && 
+            cartOverlay.classList.contains('show') && 
+            e.target === cartOverlay) {
+            closeCart();
+        }
+    });
+
+    // Close cart with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeCart();
+        }
+    });
+</script>
+</body>
+</html>
